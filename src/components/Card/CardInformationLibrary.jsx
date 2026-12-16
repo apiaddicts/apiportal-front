@@ -62,7 +62,7 @@ function CardInformationLibrary({ apiName, img, title, description, reading, inf
             </div>
             {reading && <p className='h6 font-weight-bold' style={{ fontSize: '12px', letterSpacing: '0.8px' }}>{reading.toUpperCase()}</p>}
           </div>
-          <p onClick={clickLink} className={`line-height-1 ${reading ? 'px-8' : null} text__gray__gray_darken body-2 description`}>
+          <p onClick={clickLink} className={`line-height-1 ${reading ? 'px-8' : null} text__gray__gray_darken body-2 card__library__description`}>
             {description ?? ''}
           </p>
 
@@ -112,7 +112,7 @@ function CardInformationLibrary({ apiName, img, title, description, reading, inf
             </div>
             {reading && <p className='h6 font-weight-bold' style={{ fontSize: '12px', letterSpacing: '0.8px' }}>{reading.toUpperCase()}</p>}
           </div>
-          <p className={`line-height-1 w-full ${reading ? 'px-8' : null} card__description body-2 description`}>
+          <p className={`line-height-1 w-full ${reading ? 'px-8' : null} card__description body-2 card__library__description`}>
             {description ?? ''}
           </p>
 
