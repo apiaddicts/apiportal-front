@@ -24,10 +24,7 @@
 }
 
 .back__btn {
-  position: sticky;
-  top: 64px;
   padding-left: 50px;
-  z-index: 900;
   display: flex;
   align-items: center;
 
@@ -76,4 +73,384 @@
         text-transform: uppercase;
       }
     }
+}
+
+$swagger-ink: #12263f;
+$swagger-muted: #5b6b7d;
+$swagger-line: #e3e7eb;
+$swagger-soft: #f6f8fa;
+$swagger-field: #cbd5e1;
+$swagger-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+.swagger__theme :global {
+  .swagger-ui {
+    color: $swagger-ink;
+
+    code,
+    code *,
+    pre,
+    pre *,
+    textarea,
+    .microlight,
+    .microlight * {
+      font-family: $swagger-mono !important;
+    }
+
+    .info {
+      margin: 24px 0 32px;
+
+      .title {
+        color: $swagger-ink;
+        font-size: 32px;
+        font-weight: 600;
+        letter-spacing: -0.01em;
+
+        small {
+          top: 0;
+          margin-left: 8px;
+          padding: 2px 10px;
+          vertical-align: middle;
+          border: 1px solid $swagger-line;
+          border-radius: 999px;
+          background: $swagger-soft;
+
+          pre {
+            background: transparent;
+            color: $swagger-muted;
+            font-family: var(--font-family, 'Roboto'), sans-serif !important;
+            font-size: 12px;
+            font-weight: 500;
+          }
+        }
+
+        small.version-stamp {
+          border-color: rgba(var(--secondary-color-rgb), 0.3);
+          background: rgba(var(--secondary-color-rgb), 0.1);
+
+          pre {
+            color: var(--secondary-color);
+          }
+        }
+      }
+
+      a {
+        color: $swagger-ink;
+        font-size: 14px;
+        text-decoration: underline;
+        text-underline-offset: 3px;
+
+        &:hover {
+          color: var(--secondary-color);
+        }
+      }
+    }
+
+    .info .description {
+      h1,
+      h2,
+      h3,
+      h4,
+      h5 {
+        color: $swagger-ink;
+      }
+
+      p,
+      li {
+        color: $swagger-ink;
+        font-size: 15px;
+        line-height: 1.6;
+      }
+
+      // Empty paragraphs left by HTML blocks in the markdown
+      p:empty {
+        display: none;
+      }
+
+      table {
+        width: auto;
+        margin: 0 0 12px;
+        border-collapse: collapse;
+
+        th,
+        td {
+          padding: 8px 12px;
+          border: 1px solid $swagger-line;
+          color: $swagger-ink;
+          font-size: 14px;
+          text-align: left;
+          vertical-align: top;
+        }
+
+        th {
+          background: $swagger-soft;
+          font-weight: 600;
+        }
+      }
+
+      // Collapsible sections (<details>) as accordion boxes
+      details {
+        margin: 8px 0;
+        padding: 0 16px;
+        border: 1px solid $swagger-line;
+        border-radius: 8px;
+        background: #fff;
+
+        > br {
+          display: none;
+        }
+
+        > summary {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 12px;
+          padding: 12px 0;
+          color: $swagger-ink;
+          font-size: 15px;
+          font-weight: 600;
+          list-style: none;
+          cursor: pointer;
+
+          &::-webkit-details-marker {
+            display: none;
+          }
+
+          &::after {
+            content: '';
+            flex-shrink: 0;
+            width: 7px;
+            height: 7px;
+            border-right: 2px solid $swagger-muted;
+            border-bottom: 2px solid $swagger-muted;
+            transform: rotate(45deg);
+            transition: transform 0.2s;
+          }
+        }
+
+        &[open] {
+          padding-bottom: 4px;
+
+          > summary {
+            margin-bottom: 4px;
+            border-bottom: 1px solid $swagger-line;
+
+            &::after {
+              transform: rotate(-135deg);
+            }
+          }
+        }
+      }
+    }
+
+    // Inline code in any markdown text
+    .renderedMarkdown code,
+    .markdown code {
+      padding: 1px 6px;
+      border: 1px solid $swagger-line;
+      border-radius: 4px;
+      background: $swagger-soft;
+      color: $swagger-ink;
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    .renderedMarkdown pre,
+    .markdown pre {
+      padding: 12px;
+      border: 1px solid $swagger-line;
+      border-radius: 6px;
+      background: $swagger-soft;
+    }
+
+    .renderedMarkdown pre > code,
+    .markdown pre > code {
+      padding: 0;
+      border: none;
+      background: none;
+    }
+
+    .scheme-container {
+      margin: 0 0 32px;
+      padding: 20px 0;
+      border: 1px solid $swagger-line;
+      border-radius: 8px;
+      box-shadow: none;
+    }
+
+    .servers-title {
+      color: $swagger-muted;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    select {
+      border-radius: 6px;
+      box-shadow: none;
+      background-color: #fff;
+      color: $swagger-ink;
+      font-weight: 500;
+
+      &:not(.invalid) {
+        border: 1px solid $swagger-field;
+      }
+
+      &:focus {
+        outline: none;
+        border-color: var(--primary-color);
+        box-shadow: 0 0 0 2px rgba(var(--primary-color-rgb), 0.12);
+      }
+    }
+
+    input[type='text'],
+    input[type='password'],
+    input[type='email'],
+    input[type='search'],
+    textarea {
+      border-radius: 6px;
+
+      &:not(.invalid):focus {
+        outline: none;
+        border-color: var(--primary-color);
+        box-shadow: 0 0 0 2px rgba(var(--primary-color-rgb), 0.12);
+      }
+    }
+
+    .btn {
+      border-width: 1px;
+      border-color: $swagger-field;
+      border-radius: 6px;
+      box-shadow: none;
+      color: $swagger-ink;
+      font-size: 13px;
+      letter-spacing: 0.5px;
+
+      &:hover {
+        box-shadow: none;
+        background-color: $swagger-soft;
+      }
+    }
+
+    .btn.authorize {
+      border-color: var(--secondary-color);
+      color: var(--secondary-color);
+
+      svg {
+        fill: var(--secondary-color);
+      }
+
+      &:hover {
+        background-color: rgba(var(--secondary-color-rgb), 0.08);
+      }
+    }
+
+    .btn.execute {
+      border-color: var(--primary-color);
+      background-color: var(--primary-color);
+      color: #fff;
+
+      &:hover {
+        background-color: var(--primary-color);
+        opacity: 0.9;
+      }
+    }
+
+    .btn.cancel {
+      border-color: #ff6060;
+      color: #ff6060;
+
+      &:hover {
+        background-color: rgba(255, 96, 96, 0.06);
+      }
+    }
+
+    .opblock-tag {
+      border-bottom: 1px solid $swagger-line;
+      color: $swagger-ink;
+      font-size: 20px;
+      font-weight: 600;
+
+      small,
+      small p {
+        color: $swagger-muted;
+        font-weight: 400;
+      }
+    }
+
+    .opblock {
+      border-radius: 8px;
+      box-shadow: none;
+
+      .opblock-summary-method {
+        border-radius: 6px;
+      }
+
+      .opblock-summary-path,
+      .opblock-summary-path a {
+        color: $swagger-ink;
+      }
+
+      .opblock-summary-description {
+        color: $swagger-muted;
+      }
+
+      .opblock-section-header {
+        box-shadow: none;
+        border-bottom: 1px solid $swagger-line;
+
+        h4 {
+          color: $swagger-ink;
+        }
+      }
+    }
+
+    .opblock-description-wrapper p,
+    .response-col_status,
+    .response-col_description,
+    .parameter__name {
+      color: $swagger-ink;
+    }
+
+    table thead tr td,
+    table thead tr th {
+      border-bottom-color: $swagger-line;
+      color: $swagger-muted;
+    }
+
+    .microlight {
+      border-radius: 6px;
+    }
+
+    section.models {
+      border: 1px solid $swagger-line;
+      border-radius: 8px;
+
+      h4 {
+        color: $swagger-ink;
+        font-weight: 600;
+      }
+
+      .model-container {
+        border-radius: 6px;
+        background: $swagger-soft;
+      }
+    }
+
+    .dialog-ux .modal-ux {
+      border: 1px solid $swagger-line;
+      border-radius: 12px;
+      box-shadow: 0 10px 30px rgba(18, 38, 63, 0.15);
+    }
+
+    .dialog-ux .modal-ux-header {
+      border-bottom: 1px solid $swagger-line;
+
+      h3 {
+        color: $swagger-ink;
+      }
+    }
+
+    .scopes h2 {
+      color: $swagger-ink;
+    }
+  }
 }

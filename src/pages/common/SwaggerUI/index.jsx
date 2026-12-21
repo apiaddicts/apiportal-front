@@ -91,10 +91,12 @@ function SwaggerUI() {
         {loading && <SkeletonComponent />}
         {!loading && !hasOpenApi && <EmptyState />}
         {!loading && hasOpenApi && (
-          <SwaggerUIReact
-            spec={openApi}
-            onComplete={(ui) => setSwaggerUi(ui)}
-          />
+          <div className={classes.swagger__theme}>
+            <SwaggerUIReact
+              spec={openApi}
+              onComplete={(ui) => setSwaggerUi(ui)}
+            />
+          </div>
         )}
       </Container>
     </div>
